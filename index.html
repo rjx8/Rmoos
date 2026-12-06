@@ -2,17 +2,11 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>جدول</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>جدول ريماس</title>
 
-  <!-- Tailwind -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: { extend: {} }
-    };
-  </script>
+  <!-- Tailwind (مبني مسبقاً: tailwind.css، شوف README لإعادة البناء) -->
+  <link rel="stylesheet" href="tailwind.css">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -276,6 +270,30 @@
       .cat-burst-transparent, .sparkle-particle { display: none !important; animation: none !important; }
     }
 
+
+    /* ============ تحسين الجدول ============ */
+    .cell-day { width: 1%; padding: 10px 6px; }
+    .type-badge { white-space: nowrap; }
+    .cell-go { width: 1%; padding: 6px 8px; }
+    .cell-check { width: 1%; }
+    .check-label { padding: 14px 10px; }
+    .check-label input { width: 22px; height: 22px; }
+    .partner-btn { width: auto; min-width: 34px; min-height: 34px; padding: 6px 10px; border-radius: 999px; }
+    .partner-btn .lbl { display: none; }
+    @media (min-width: 640px) { .partner-btn .lbl { display: inline; } .cell-go { padding: 6px 12px; } }
+    .partner-btn svg { flex: none; }
+    tr.day-row.is-done .item-list li > span:last-child {
+      text-decoration: line-through; text-decoration-color: rgba(120,113,108,.55); text-decoration-thickness: 1px;
+    }
+    tr.day-row.is-done .day-num { color: #78716c; }
+    tr.phase-row td { padding: 10px 12px 8px; }
+    .phase-bar { height: 4px; border-radius: 999px; background: #E7E5E4; margin-top: 8px; overflow: hidden; }
+    .phase-bar i { display: block; height: 100%; width: 0; background: #6B9A80; border-radius: 999px; transition: width .25s; }
+    html.dark .phase-bar { background: #3f3a36; }
+    html.dark .phase-bar i { background: #4f8a6a; }
+    thead th { position: sticky; top: var(--tabs-h, 0px); z-index: 5; }
+    .table-card { border-radius: 16px; }
+
     /* ============ DARK MODE OVERRIDES ============ */
     html.dark { color-scheme: dark; }
     html.dark body { background-color: #0c0a09 !important; color: #fafaf9 !important; }
@@ -376,19 +394,22 @@
     </div>
 
     <!-- ============ دليل الألوان ============ -->
-    <div id="legend" class="flex flex-wrap gap-2 px-1" aria-label="دليل ألوان أنواع الأيام"></div>
+    <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+      <div id="legend" class="flex flex-wrap gap-2" aria-label="دليل ألوان أنواع الأيام"></div>
+      <button id="jumpNext" class="btn btn-primary" type="button">أول يوم ما خلص</button>
+    </div>
 
     <!-- ============ TABLES ============ -->
     <div class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm">
 
       <!-- TABLE 1: المقاطع -->
       <table id="videosTable" class="text-right text-xs md:text-sm w-full" role="tabpanel">
-        <thead class="bg-stone-50 border-b border-stone-200 text-stone-500 text-[11px] md:text-xs">
+        <thead class="hidden md:table-header-group bg-stone-50 border-b border-stone-200 text-stone-500 text-[11px] md:text-xs">
           <tr>
             <th class="py-3 px-2 text-center font-semibold w-12">تم</th>
             <th class="py-3 px-2 font-semibold whitespace-nowrap w-24 md:w-36">اليوم</th>
             <th class="py-3 px-2 md:px-4 font-semibold">المقاطع اليومية</th>
-            <th class="py-3 px-2 text-center font-semibold whitespace-nowrap w-24 md:w-32">التجميعات</th>
+            <th class="py-3 px-2 text-center font-semibold whitespace-nowrap w-24 md:w-32">الانتقال</th>
           </tr>
         </thead>
         <tbody id="videosTableBody" class="divide-y divide-stone-100"></tbody>
@@ -396,13 +417,13 @@
 
       <!-- TABLE 2: كتاب التجميعات -->
       <table id="exercisesTable" class="text-right text-xs md:text-sm w-full" role="tabpanel" hidden>
-        <thead class="bg-stone-50 border-b border-stone-200 text-stone-500 text-[11px] md:text-xs">
+        <thead class="hidden md:table-header-group bg-stone-50 border-b border-stone-200 text-stone-500 text-[11px] md:text-xs">
           <tr>
             <th class="py-3 px-2 text-center font-semibold w-12">تم</th>
             <th class="py-3 px-2 font-semibold whitespace-nowrap w-24 md:w-36">اليوم</th>
             <th class="py-3 px-2 font-semibold whitespace-nowrap w-20 md:w-28">الصفحات</th>
             <th class="py-3 px-2 md:px-4 font-semibold">تدريبات كتاب التجميعات</th>
-            <th class="py-3 px-2 text-center font-semibold whitespace-nowrap w-24 md:w-32">المقاطع</th>
+            <th class="py-3 px-2 text-center font-semibold whitespace-nowrap w-24 md:w-32">الانتقال</th>
           </tr>
         </thead>
         <tbody id="exercisesTableBody" class="divide-y divide-stone-100"></tbody>
@@ -966,6 +987,8 @@
           if (!el) return;
           el.textContent = `${n} / ${ph.total}`;
           el.classList.toggle('complete', n === ph.total);
+          const bar = document.getElementById(`phb-${k}-${id}`);
+          if (bar) bar.style.width = Math.round((n / ph.total) * 100) + '%';
         });
       });
     }
@@ -1051,7 +1074,7 @@
     };
 
     function partnerBtnHtml(label, done) {
-      return `<span>${label}</span>${done ? SVG_CHECK : SVG_ARROW_LEFT}`;
+      return `<span class="lbl">${label}</span>${done ? SVG_CHECK : SVG_ARROW_LEFT}`;
     }
 
     function updateSingleDayDOM(dayNum) {
@@ -1132,12 +1155,13 @@
         if (d.phaseId !== lastPhase) {
           lastPhase = d.phaseId;
           const head = (k, cols) => `
-            <tr class="bg-stone-100/90 border-y border-stone-200">
+            <tr class="phase-row bg-stone-100/90 border-y border-stone-200">
               <td colspan="${cols}" class="py-2.5 px-3 md:px-4 text-[11px] md:text-sm font-bold text-stone-700">
                 <div class="flex items-center justify-between gap-2">
                   <span>${esc(d.phaseTitle)}</span>
                   <span class="phase-count" id="ph-${k}-${d.phaseId}">0 / ${phaseTotals[d.phaseId]}</span>
                 </div>
+                <div class="phase-bar" aria-hidden="true"><i id="phb-${k}-${d.phaseId}"></i></div>
               </td>
             </tr>`;
           vHtml += head('v', 4);
@@ -1162,7 +1186,7 @@
             ${dayCell}
             <td class="cell-body">${renderVideoItems(d.videos)}</td>
             <td class="cell-go">
-              <button id="v-partner-btn-${d.day}" onclick="switchTableToDay('exercises', ${d.day})" class="partner-btn ${p.e ? 'done' : ''}">
+              <button id="v-partner-btn-${d.day}" onclick="switchTableToDay('exercises', ${d.day})" class="partner-btn ${p.e ? 'done' : ''}" title="تجميعات اليوم ${d.day}" aria-label="الانتقال لتجميعات اليوم ${d.day}">
                 ${partnerBtnHtml('التجميعات', p.e)}
               </button>
             </td>
@@ -1179,7 +1203,7 @@
             <td class="cell-pages"><span class="pages-badge">${esc(d.exercisesPages)}</span></td>
             <td class="cell-body">${renderExerciseItems(d.exercises)}</td>
             <td class="cell-go">
-              <button id="e-partner-btn-${d.day}" onclick="switchTableToDay('videos', ${d.day})" class="partner-btn ${p.v ? 'done' : ''}">
+              <button id="e-partner-btn-${d.day}" onclick="switchTableToDay('videos', ${d.day})" class="partner-btn ${p.v ? 'done' : ''}" title="مقاطع اليوم ${d.day}" aria-label="الانتقال لمقاطع اليوم ${d.day}">
                 ${partnerBtnHtml('المقاطع', p.v)}
               </button>
             </td>
@@ -1189,6 +1213,13 @@
       vBody.innerHTML = vHtml;
       eBody.innerHTML = eHtml;
       updatePhaseCounters();
+    }
+
+    function jumpToNext() {
+      const k = currentTab === 'videos' ? 'v' : 'e';
+      const d = DAYS.find(x => !(progress[x.day] && progress[x.day][k]));
+      if (!d) { toast('خلّصت كل الأيام، ما شاء الله'); return; }
+      switchTableToDay(currentTab, d.day);
     }
 
     function setTab(mode) {
@@ -1267,6 +1298,7 @@
       bindBackupUI();
       updateSaveStatus();
 
+      document.getElementById('jumpNext').onclick = jumpToNext;
       document.getElementById('tabVideosBtn').onclick = () => switchTableToDay('videos');
       document.getElementById('tabExercisesBtn').onclick = () => switchTableToDay('exercises');
 
