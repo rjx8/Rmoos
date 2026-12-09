@@ -294,6 +294,58 @@
     thead th { position: sticky; top: var(--tabs-h, 0px); z-index: 5; }
     .table-card { border-radius: 16px; }
 
+
+    /* ============ تحسين التصميم 2 ============ */
+    body { background-image: radial-gradient(1200px 400px at 50% -120px, rgba(107,154,128,.16), transparent 70%); background-repeat: no-repeat; }
+    html.dark body { background-image: radial-gradient(1200px 400px at 50% -120px, rgba(79,138,106,.18), transparent 70%); }
+    header { box-shadow: 0 1px 0 rgba(0,0,0,.02), 0 8px 24px -16px rgba(0,0,0,.12); }
+    .ring {
+      --p: 0; position: relative; width: 56px; height: 56px; border-radius: 50%; flex: none;
+      background: conic-gradient(#3F6251 calc(var(--p) * 1%), #E7E5E4 0);
+      display: grid; place-items: center; transition: background .3s;
+    }
+    .ring::before { content: ''; position: absolute; inset: 5px; border-radius: 50%; background: #fff; }
+    .ring span { position: relative; font-size: 13px; font-weight: 800; color: #3F6251; direction: ltr; }
+    html.dark .ring { background: conic-gradient(#8FCBA5 calc(var(--p) * 1%), #3f3a36 0); }
+    html.dark .ring::before { background: #1c1917; }
+    html.dark .ring span { color: #8FCBA5; }
+    .icon-btn { padding: 8px; border-radius: 12px; }
+    .day-chip {
+      display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+      min-width: 44px; padding: 3px 8px 4px; border-radius: 12px; margin-bottom: 6px; line-height: 1.1;
+      background: var(--bg); color: var(--fg); border: 1px solid var(--bar);
+      border: 1px solid color-mix(in srgb, var(--bar) 55%, transparent);
+    }
+    .day-chip small { font-size: 9px; font-weight: 700; opacity: .85; }
+    .day-chip b { font-size: 18px; font-weight: 800; }
+    .cell-day { text-align: center; }
+    tr.day-row.cat-study .day-chip { background: #fff; }
+    html.dark tr.day-row.cat-study .day-chip { background: #171412; }
+    tr.day-row.is-done .day-chip { opacity: .7; }
+    tr.day-row.is-next { background-image: linear-gradient(to left, rgba(63,98,81,.09), transparent 60%); }
+    tr.day-row.is-next .day-chip { box-shadow: 0 0 0 3px color-mix(in srgb, var(--bar) 30%, transparent); }
+    tr.day-row.is-next td.cell-day::after {
+      content: 'التالي'; display: block; margin-top: 4px; font-size: 9px; font-weight: 800; color: var(--fg);
+    }
+    .type-badge { white-space: normal; max-width: 78px; text-align: center; font-size: 9.5px; padding: 1px 6px; }
+    .cell-day { padding: 10px 4px; }
+    .cell-go { padding: 6px 4px; }
+    @media (min-width: 640px) { .type-badge { white-space: nowrap; max-width: none; font-size: 10px; } .cell-day { padding: 10px 8px; } .cell-go { padding: 6px 12px; } }
+    .day-stack { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+    .day-chip { margin-bottom: 0; }
+    .pages-mobile { margin: 0; }
+    .cell-pages { display: none; }
+    .pages-mobile { display: block; margin: 5px auto 0; width: fit-content; }
+    @media (min-width: 640px) { .cell-pages { display: table-cell; } .pages-mobile { display: none; } }
+    @media (max-width: 359px) { .check-label { padding: 14px 4px; } .day-chip { min-width: 38px; padding-inline: 5px; } .partner-btn { min-width: 30px; padding: 6px 7px; } }
+    @media (max-width: 340px) { .type-badge { max-width: 64px; font-size: 9px; padding-inline: 4px; } .item-list li { font-size: 10.5px; } .item-list { gap: 6px; } .item-list li { gap: 5px; } .chip { padding: 0 5px; } }
+    .table-wrap { box-shadow: 0 10px 30px -20px rgba(0,0,0,.25); }
+    .file-card { box-shadow: 0 1px 2px rgba(0,0,0,.03); }
+    .file-card:hover { transform: translateY(-1px); box-shadow: 0 6px 16px -10px rgba(0,0,0,.25); }
+    .tab-btn.active { box-shadow: 0 2px 8px -2px rgba(0,0,0,.15); }
+    .item-list li { line-height: 1.7; }
+    @media (prefers-reduced-motion: reduce) { .file-card:hover { transform: none; } }
+
     /* ============ DARK MODE OVERRIDES ============ */
     html.dark { color-scheme: dark; }
     html.dark body { background-color: #0c0a09 !important; color: #fafaf9 !important; }
@@ -344,26 +396,19 @@
           </div>
         </div>
 
-        <div class="text-left">
-          <div class="flex items-center justify-end gap-2">
-            <button id="openBackup" class="btn" style="padding:6px 10px" title="النسخ والاسترجاع">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
-              <span class="hidden sm:inline">النسخ والاسترجاع</span>
-            </button>
-
-            <div class="flex items-center gap-1.5 text-xs md:text-sm text-stone-600">
-              <span class="hidden sm:inline">المهام:</span>
-              <span id="progressSummaryText" class="font-bold text-stone-800">0 / 70</span>
-              <span class="font-bold text-[#3F6251]" id="progressPercentageText">(0%)</span>
-            </div>
+        <div class="flex items-center gap-3">
+          <div class="text-left">
+            <p class="text-[11px] text-stone-500 leading-tight">المهام المنجزة</p>
+            <p class="text-sm font-extrabold text-stone-800 leading-tight" id="progressSummaryText">0 / 70</p>
+            <p class="text-[11px] text-stone-500 mt-0.5 leading-tight" id="fullDaysText">0 يوم كامل</p>
+            <p id="savedAtText" class="text-[10px] text-stone-400 mt-0.5 leading-tight"></p>
           </div>
-          <div class="w-24 md:w-44 bg-stone-100 rounded-full h-2 mt-1.5 overflow-hidden">
-            <div id="topProgressBar" class="bg-[#3F6251] h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+          <div class="ring" id="progressRing" role="img" aria-label="نسبة الإنجاز">
+            <span id="progressPercentageText">0%</span>
           </div>
-          <p class="text-[11px] text-stone-500 mt-1">
-            <span id="fullDaysText">0 يوم كامل</span>
-          </p>
-          <p id="savedAtText" class="text-[10px] text-stone-400 mt-0.5"></p>
+          <button id="openBackup" class="btn icon-btn" title="النسخ والاسترجاع" aria-label="النسخ والاسترجاع">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+          </button>
         </div>
 
       </div>
@@ -376,7 +421,7 @@
     <!-- ============ الملفات ============ -->
     <section class="bg-white rounded-2xl border border-stone-200 p-4 md:p-5">
       <h2 class="text-xs md:text-sm font-bold text-stone-600 mb-3">اهم الملفات</h2>
-      <div id="filesGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3"></div>
+      <div id="filesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
     </section>
 
     <!-- ============ TABS ============ -->
@@ -400,7 +445,7 @@
     </div>
 
     <!-- ============ TABLES ============ -->
-    <div class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm">
+    <div class="table-wrap bg-white rounded-2xl border border-stone-200 overflow-hidden">
 
       <!-- TABLE 1: المقاطع -->
       <table id="videosTable" class="text-right text-xs md:text-sm w-full" role="tabpanel">
@@ -421,7 +466,7 @@
           <tr>
             <th class="py-3 px-2 text-center font-semibold w-12">تم</th>
             <th class="py-3 px-2 font-semibold whitespace-nowrap w-24 md:w-36">اليوم</th>
-            <th class="py-3 px-2 font-semibold whitespace-nowrap w-20 md:w-28">الصفحات</th>
+            <th class="hidden sm:table-cell py-3 px-2 font-semibold whitespace-nowrap w-20 md:w-28">الصفحات</th>
             <th class="py-3 px-2 md:px-4 font-semibold">تدريبات كتاب التجميعات</th>
             <th class="py-3 px-2 text-center font-semibold whitespace-nowrap w-24 md:w-32">الانتقال</th>
           </tr>
@@ -963,12 +1008,21 @@
       const doneTasks = vCount + eCount, totalTasks = N * 2;
       const pct = Math.round((doneTasks / totalTasks) * 100);
       document.getElementById('progressSummaryText').textContent = `${doneTasks} / ${totalTasks}`;
-      document.getElementById('progressPercentageText').textContent = `(${pct}%)`;
-      document.getElementById('topProgressBar').style.width = pct + '%';
-      document.getElementById('fullDaysText').textContent = `${fullDays} يوم كامل من ${N}`;
+      document.getElementById('progressPercentageText').textContent = `${pct}%`;
+      document.getElementById('progressRing').style.setProperty('--p', pct);
+            document.getElementById('fullDaysText').textContent = `${fullDays} يوم كامل من ${N}`;
       document.getElementById('videosCounter').textContent = `${vCount} / ${N}`;
       document.getElementById('exercisesCounter').textContent = `${eCount} / ${N}`;
       updatePhaseCounters();
+      markNext();
+    }
+
+    function markNext() {
+      [['v', 'videosTableBody'], ['e', 'exercisesTableBody']].forEach(([k, body]) => {
+        const first = DAYS.find(x => !(progress[x.day] && progress[x.day][k]));
+        document.querySelectorAll('#' + body + ' tr.is-next').forEach(r => r.classList.remove('is-next'));
+        if (first) { const r = document.getElementById(`${k}-row-${first.day}`); if (r) r.classList.add('is-next'); }
+      });
     }
 
     function updatePhaseCounters() {
@@ -1171,10 +1225,10 @@
         const p = progress[d.day] || { v: false, e: false };
         const cat = catOf(d.type);
         const dayCell = `
-          <td class="cell-day">
-            <div class="day-num">اليوم ${d.day}</div>
+          <td class="cell-day"><div class="day-stack">
+            <div class="day-chip" aria-label="اليوم ${d.day}"><small>اليوم</small><b>${d.day}</b></div>
             <span class="type-badge" title="${esc(d.type)}">${esc(shortType(d.type))}</span>
-          </td>`;
+          </div></td>`;
 
         vHtml += `
           <tr id="v-row-${d.day}" class="day-row cat-${cat} ${p.v ? 'is-done' : ''}">
@@ -1199,7 +1253,7 @@
                 <input type="checkbox" ${p.e ? 'checked' : ''} aria-label="إنجاز تجميعات اليوم ${d.day}" onchange="toggleExercise(${d.day}, this)">
               </label>
             </td>
-            ${dayCell}
+            ${dayCell.replace('</div></td>', `<span class="pages-badge pages-mobile">${esc(d.exercisesPages)}</span></div></td>`)}
             <td class="cell-pages"><span class="pages-badge">${esc(d.exercisesPages)}</span></td>
             <td class="cell-body">${renderExerciseItems(d.exercises)}</td>
             <td class="cell-go">
@@ -1213,6 +1267,7 @@
       vBody.innerHTML = vHtml;
       eBody.innerHTML = eHtml;
       updatePhaseCounters();
+      markNext();
     }
 
     function jumpToNext() {
