@@ -11,12 +11,10 @@
 
 ## تعديل الجدول
 
-عدّل مصفوفة `DAYS` في `index.html`. لو أضفت كلاسات Tailwind جديدة أعد البناء:
+عدّل مصفوفة `DAYS` في `index.html`. لو أضفت كلاسات Tailwind جديدة أعد البناء (يبني `tailwind.css` ويحدّث رقم الإصدار بالصفحة عشان المتصفح ما يستخدم نسخة قديمة):
 
 ```
-npm i -D tailwindcss@3.4.17
-echo '@tailwind base;@tailwind components;@tailwind utilities;' > /tmp/in.css
-npx tailwindcss -c tailwind.config.js -i /tmp/in.css -o tailwind.css --minify
+sh build-css.sh
 ```
 
 ## الحفظ
